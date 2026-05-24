@@ -6,10 +6,12 @@
     <title>Putz | Digital Store</title>
     
     <!-- ========== FAVICON CUSTOM ========== -->
-    <!-- GANTI LINK DI BAWAH INI DENGAN LINK GAMBAR JPG/PNG ANDA -->
     <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/372f9g.jpg">
     <link rel="shortcut icon" type="image/jpeg" href="https://files.catbox.moe/372f9g.jpg">
     <link rel="apple-touch-icon" href="https://files.catbox.moe/372f9g.jpg">
+    
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
     <style>
         * {
@@ -18,7 +20,7 @@
             box-sizing: border-box;
         }
 
-        /* DARK MODE (DEFAULT) - LANGSUNG TANPA TRANSISI */
+        /* DARK MODE (DEFAULT) */
         body {
             --bg-primary: #0a0a0f;
             --bg-secondary: rgba(20, 20, 28, 0.8);
@@ -35,15 +37,20 @@
             --danger: #ff453a;
             --gradient: linear-gradient(135deg, #0a84ff, #5e5ce0);
             --blur: saturate(180%) blur(20px);
+            --tiktok: #fe2c55;
+            --instagram: #e4405f;
+            --youtube: #ff0000;
+            --alight: #ff6b35;
+            --capcut: #00d4ff;
+            --canva: #00c4cc;
+            --viu: #ff4d4d;
             
             background: var(--bg-primary);
             color: var(--text-primary);
             font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', sans-serif;
             min-height: 100vh;
-            transition: none;
         }
 
-        /* LIGHT MODE - TANPA TRANSISI */
         body.light {
             --bg-primary: #f2f2f7;
             --bg-secondary: rgba(255, 255, 255, 0.8);
@@ -108,7 +115,6 @@
             font-size: 13px;
             font-weight: 500;
             color: var(--text-secondary);
-            letter-spacing: 0.5px;
         }
 
         .loader-bar {
@@ -126,13 +132,6 @@
             background: var(--accent);
             border-radius: 3px;
             transition: width 0.1s linear;
-        }
-
-        /* MAIN CONTENT */
-        .main-content {
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.6s ease;
         }
 
         .container {
@@ -183,7 +182,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ========== PAGE 1: PRODUCTS ========== */
+        /* HEADER */
         .profile-photo {
             width: 65px;
             height: 65px;
@@ -224,34 +223,67 @@
             color: var(--text-secondary);
         }
 
-        /* PRODUCTS GRID - KOTAK 1:1 */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+        /* CATEGORY TABS */
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: var(--bg-card);
+            backdrop-filter: blur(40px);
+            border-radius: 14px;
+            padding: 5px;
+            border: 0.5px solid var(--border);
         }
 
-        .product-card {
+        .cat-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .cat-btn i {
+            font-size: 14px;
+        }
+
+        .cat-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* UNIFIED PRODUCTS LIST - PROFESSIONAL STYLE */
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .product-item {
             background: var(--bg-card);
             backdrop-filter: blur(40px);
             border: 0.5px solid var(--border);
             border-radius: 20px;
-            padding: 20px 12px;
-            text-align: center;
+            padding: 16px;
             cursor: pointer;
             transition: all 0.3s ease;
             animation: fadeInUp 0.4s ease backwards;
-            aspect-ratio: 1 / 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
         }
 
-        .product-card:hover {
-            transform: translateY(-4px);
+        .product-item:hover {
+            transform: translateY(-3px);
             border-color: var(--accent);
             background: var(--bg-elevated);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
         }
 
         @keyframes fadeInUp {
@@ -259,43 +291,77 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .product-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--bg-elevated);
-            border-radius: 20px;
+        .product-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 32px;
+            gap: 14px;
             margin-bottom: 12px;
         }
 
-        .product-name {
-            font-size: 15px;
-            font-weight: 600;
+        .product-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .product-icon-box.alight { background: linear-gradient(135deg, #ff6b35, #ff8c42); }
+        .product-icon-box.capcut { background: linear-gradient(135deg, #00d4ff, #0099cc); }
+        .product-icon-box.canva { background: linear-gradient(135deg, #00c4cc, #009999); }
+        .product-icon-box.viu { background: linear-gradient(135deg, #ff4d4d, #cc0000); }
+        .product-icon-box.tiktok { background: linear-gradient(135deg, #fe2c55, #25f4ee); }
+        .product-icon-box.instagram { background: linear-gradient(135deg, #feda77, #d62976, #962fbf, #4f5bd5); }
+        .product-icon-box.youtube { background: linear-gradient(135deg, #ff0000, #c4302b); }
+
+        .product-info h3 {
+            font-size: 17px;
+            font-weight: 700;
             margin-bottom: 4px;
         }
 
-        .product-duration {
+        .product-info .product-type {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 0.5px solid var(--border);
+        }
+
+        .price-badge {
+            background: var(--accent-glow);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .duration-badge {
             font-size: 11px;
             color: var(--text-muted);
-            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        .product-price {
-            font-weight: 700;
-            font-size: 17px;
-            color: var(--accent);
-        }
-
-        .buy-text {
-            margin-top: 12px;
+        .order-now {
             font-size: 12px;
+            font-weight: 600;
             color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        /* ========== PAGE 2: PAYMENT ========== */
+        /* PAGE 2: PAYMENT */
         .back-header {
             display: flex;
             align-items: center;
@@ -390,13 +456,11 @@
             color: white;
         }
 
-        /* PAYMENT CONTENT - SCROLLABLE */
         .payment-content {
             min-height: 280px;
             max-height: 350px;
             overflow-y: auto;
             margin-bottom: 24px;
-            -webkit-overflow-scrolling: touch;
         }
 
         .payment-grid {
@@ -457,7 +521,7 @@
             font-size: 18px;
         }
 
-        /* SOCIAL MEDIA */
+        /* SOCIAL MEDIA SECTION */
         .social-section {
             margin: 24px 0;
         }
@@ -489,6 +553,10 @@
             justify-content: space-between;
             cursor: pointer;
             transition: all 0.2s ease;
+        }
+
+        .social-item:hover {
+            border-color: var(--accent);
         }
 
         .social-left {
@@ -545,6 +613,10 @@
             gap: 10px;
             transition: all 0.3s;
             margin-bottom: 24px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(0.98);
         }
 
         footer {
@@ -673,6 +745,129 @@
             cursor: pointer;
         }
 
+        .quantity-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(40px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .quantity-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(40px);
+            border-radius: 28px;
+            width: 85%;
+            max-width: 340px;
+            padding: 28px 24px;
+            text-align: center;
+            border: 0.5px solid var(--border);
+        }
+
+        .quantity-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .quantity-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .quantity-input {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            text-align: center;
+            background: var(--bg-elevated);
+            border: 0.5px solid var(--border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quantity-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .quantity-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .quantity-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .quantity-buttons button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-confirm {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ALERT POPUP - SMALL & PROFESSIONAL */
+        .alert-popup {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--danger);
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: center;
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            min-width: 260px;
+            max-width: 320px;
+        }
+
+        .alert-popup.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .alert-popup i {
+            font-size: 18px;
+            color: var(--danger);
+            margin-right: 10px;
+        }
+
+        .alert-popup span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
         .toast {
             position: fixed;
             bottom: 30px;
@@ -692,6 +887,12 @@
         .toast.show {
             transform: translateX(-50%) translateY(0);
         }
+
+        /* Hapus spinner pada input number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button {
+            opacity: 0.5;
+        }
     </style>
 </head>
 <body>
@@ -707,9 +908,13 @@
 </div>
 
 <div class="toast" id="toast">Berhasil</div>
+<div class="alert-popup" id="alertPopup">
+    <i class="fas fa-exclamation-triangle"></i>
+    <span id="alertMessage">Minimal 10 Followers</span>
+</div>
 
 <div class="theme-toggle">
-    <button class="theme-btn" id="themeToggle">🌙</button>
+    <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
 </div>
 
 <!-- PAGE 1: PRODUCTS -->
@@ -722,11 +927,17 @@
             </div>
             <div class="header-title">
                 <h1>Putz | Digital Store</h1>
-                <p>Pilih produk digital di bawah ini</p>
+                <p>Pilih Produk Digital Di Bawah Ini</p>
             </div>
         </div>
 
-        <div class="products-grid" id="productsGrid"></div>
+        <!-- CATEGORY TABS -->
+        <div class="category-tabs">
+            <button class="cat-btn active" data-cat="digital"><i class="fas fa-store"></i> Digital</button>
+            <button class="cat-btn" data-cat="suntik"><i class="fas fa-chart-line"></i> Suntik Sosmed</button>
+        </div>
+
+        <div id="productsContainer"></div>
     </div>
 </div>
 
@@ -734,7 +945,7 @@
 <div class="page" id="pagePayment">
     <div class="container">
         <div class="back-header">
-            <div class="back-btn" id="backToProductsBtn">←</div>
+            <div class="back-btn" id="backToProductsBtn"><i class="fas fa-arrow-left"></i></div>
             <div class="header-title">
                 <h1>Checkout</h1>
                 <p>Pilih metode pembayaran</p>
@@ -742,32 +953,29 @@
         </div>
 
         <div class="order-summary" id="orderSummary">
-            <h3>📋 Pesanan Anda</h3>
+            <h3><i class="fas fa-clipboard-list"></i> Pesanan Anda</h3>
             <div id="orderDetail"></div>
         </div>
 
-        <!-- TAB MENU -->
         <div class="tab-container">
             <div class="tab-header">
-                <button class="tab-btn active" data-tab="ewallet">E-Wallet</button>
-                <button class="tab-btn" data-tab="bank">Bank</button>
-                <button class="tab-btn" data-tab="qris">QRIS</button>
+                <button class="tab-btn active" data-tab="ewallet"><i class="fas fa-wallet"></i> E-Wallet</button>
+                <button class="tab-btn" data-tab="bank"><i class="fas fa-university"></i> Bank</button>
+                <button class="tab-btn" data-tab="qris"><i class="fas fa-qrcode"></i> QRIS</button>
             </div>
         </div>
 
-        <!-- SCROLLABLE PAYMENT CONTENT -->
         <div class="payment-content" id="paymentContent"></div>
 
-        <!-- SOCIAL MEDIA -->
         <div class="social-section">
             <div class="social-title">
-                <span>🔗</span> Gabung Sosial Media Resmi Admin
+                <i class="fas fa-link"></i> Gabung Sosial Media Resmi Admin
             </div>
             <div class="social-grid" id="socialGrid"></div>
         </div>
 
         <button class="whatsapp-btn" id="whatsappBtn">
-            📤 SELESAI PEMBAYARAN
+            <i class="fab fa-whatsapp"></i> SELESAI PEMBAYARAN
         </button>
 
         <footer>
@@ -776,20 +984,19 @@
     </div>
 </div>
 
-<!-- MODAL NUMBER -->
+<!-- MODALS -->
 <div class="modal" id="numberModal">
     <div class="modal-handle"></div>
     <div class="modal-content">
         <div class="modal-header">
             <h3 id="modalTitle">Nomor Pembayaran</h3>
-            <button class="modal-close" id="modalCloseBtn">✕</button>
+            <button class="modal-close" id="modalCloseBtn"><i class="fas fa-times"></i></button>
         </div>
         <div class="number-box" id="numberDisplay">-</div>
-        <button class="copy-btn" id="copyBtn">Salin Nomor</button>
+        <button class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> Salin Nomor</button>
     </div>
 </div>
 
-<!-- QRIS MODAL - CUSTOM JPG -->
 <div class="qris-modal" id="qrisModal">
     <div class="qris-card">
         <img id="qrisImage" src="" alt="QRIS">
@@ -797,14 +1004,40 @@
     </div>
 </div>
 
+<div class="quantity-modal" id="quantityModal">
+    <div class="quantity-card">
+        <h3 id="modalServiceName">TikTok Followers</h3>
+        <p>Masukkan jumlah yang diinginkan</p>
+        <input type="number" id="quantityInput" class="quantity-input" value="" placeholder="Contoh: 100" inputmode="numeric">
+        <div class="quantity-price" id="dynamicPrice">Total: Rp 0</div>
+        <div class="quantity-buttons">
+            <button class="btn-cancel" id="cancelQuantity"><i class="fas fa-times"></i> Batal</button>
+            <button class="btn-confirm" id="confirmQuantity"><i class="fas fa-shopping-cart"></i> Pesan</button>
+        </div>
+    </div>
+</div>
+
 <script>
-    // ========== PRODUCT DATA ==========
-    const products = [
-        { id: 1, name: "Alight Motion", icon: "🎬", price: 3000, expiry: 2027, unit: "Januari" },
-        { id: 2, name: "Alight Motion V2", icon: "🎥", price: 5000, expiry: 2027, unit: "April" },
-        { id: 3, name: "Capcut Pro Invite", icon: "✂️", price: 11000, expiry: 000, unit: "Stok Habis" },
-        { id: 4, name: "Canva Pro", icon: "🎨", price: 3000, expiry: 1, unit: "Bulan" },
-        { id: 5, name: "Viu Pro", icon: "📺", price: 3000, expiry: 000, unit: "Lifetime" }
+    // ========== PRODUK DIGITAL ==========
+    const digitalProducts = [
+        { id: 1, name: "Alight Motion", icon: "fas fa-video", iconClass: "alight", price: 3000, expiry: 2027, unit: "Januari", type: "Premium License" },
+        { id: 2, name: "Alight Motion V2", icon: "fas fa-film", iconClass: "alight", price: 5000, expiry: 2027, unit: "April", type: "Pro Version" },
+        { id: 3, name: "Capcut Pro", icon: "fas fa-scissors", iconClass: "capcut", price: 11000, expiry: 000, unit: "Stok Habis", type: "Invite Member" },
+        { id: 4, name: "Canva Pro", icon: "fas fa-palette", iconClass: "canva", price: 3000, expiry: 1, unit: "Bulan", type: "Design Tools" },
+        { id: 5, name: "Viu Premium", icon: "fas fa-tv", iconClass: "viu", price: 3000, expiry: 000, unit: "Lifetime", type: "Streaming" }
+    ];
+
+    // ========== LAYANAN SUNTIK SOSIAL MEDIA ==========
+    const socialServices = [
+        { id: 101, platform: "TikTok", type: "Followers", icon: "fab fa-tiktok", iconClass: "tiktok", pricePerUnit: 120, min: 50, unitName: "Followers" },
+        { id: 102, platform: "TikTok", type: "Likes", icon: "fab fa-tiktok", iconClass: "tiktok", pricePerUnit: 8, min: 200, unitName: "Likes" },
+        { id: 103, platform: "TikTok", type: "Views", icon: "fab fa-tiktok", iconClass: "tiktok", pricePerUnit: 2, min: 1000, unitName: "Views" },
+        { id: 104, platform: "Instagram", type: "Followers", icon: "fab fa-instagram", iconClass: "instagram", pricePerUnit: 100, min: 20, unitName: "Followers" },
+        { id: 105, platform: "Instagram", type: "Likes", icon: "fab fa-instagram", iconClass: "instagram", pricePerUnit: 20, min: 100, unitName: "Likes" },
+        { id: 106, platform: "Instagram", type: "Views", icon: "fab fa-instagram", iconClass: "instagram", pricePerUnit: 3, min: 100, unitName: "Views" },
+        { id: 107, platform: "YouTube", type: "Subscribers", icon: "fab fa-youtube", iconClass: "youtube", pricePerUnit: 600, min: 100, unitName: "Subscribers" },
+        { id: 108, platform: "YouTube", type: "Likes", icon: "fab fa-youtube", iconClass: "youtube", pricePerUnit: 600, min: 10, unitName: "Likes" },
+        { id: 109, platform: "YouTube", type: "Views", icon: "fab fa-youtube", iconClass: "youtube", pricePerUnit: 20, min: 50, unitName: "Views" }
     ];
 
     // ========== PAYMENT DATA ==========
@@ -822,17 +1055,15 @@
         { name: "BNI", number: "Belum Tersedia", color: "#0055aa", icon: "B" }
     ];
 
-    // QRIS CUSTOM JPG - GANTI LINK INI DENGAN LINK GAMBAR QRIS KAMU
     const qrisData = [
         { name: "QRIS All Payment", qrisUrl: "https://files.catbox.moe/zwf1ny.jpg", color: "#6366f1", icon: "Q" }
     ];
 
-    // ========== SOCIAL MEDIA ==========
     const socialData = [
-        { name: "Grup WhatsApp", url: "https://chat.whatsapp.com/Kws29ePWIRqLQpt2bxSztT", icon: "💬", color: "#25D366" },
-        { name: "Saluran WhatsApp", url: "https://whatsapp.com/channel/0029Vb7iShKLNSa47ylYsO2v", icon: "📢", color: "#25D366" },
-        { name: "TikTok", url: "https://tiktok.com/@de_lanvncy", icon: "🎵", color: "#000000" },
-        { name: "Instagram", url: "https://instagram.com/ynw_nnd4", icon: "📸", color: "#E4405F" }
+        { name: "Grup WhatsApp", url: "https://chat.whatsapp.com/Kws29ePWIRqLQpt2bxSztT", icon: "fab fa-whatsapp", color: "#25D366" },
+        { name: "Saluran WhatsApp", url: "https://whatsapp.com/channel/0029Vb7iShKLNSa47ylYsO2v", icon: "fab fa-whatsapp", color: "#25D366" },
+        { name: "TikTok", url: "https://tiktok.com/@de_lanvncy", icon: "fab fa-tiktok", color: "#fe2c55" },
+        { name: "Instagram", url: "https://www.instagram.com/ynw_nnd4?igsh=MWdqenZzZXQxbHk1", icon: "fab fa-instagram", color: "#E4405F" }
     ];
 
     let selectedProduct = null;
@@ -840,6 +1071,8 @@
     let currentNumber = null;
     let currentTab = "ewallet";
     let isDark = true;
+    let currentCategory = "digital";
+    let pendingSocialService = null;
 
     // LOADING
     let progress = 0;
@@ -864,37 +1097,168 @@
     }
     simulateLoading();
 
-    // ========== PAGE 1: RENDER PRODUCTS ==========
-    function renderProducts() {
-        const container = document.getElementById('productsGrid');
-        container.innerHTML = '';
-        
-        products.forEach((product, index) => {
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.style.animationDelay = `${index * 0.05}s`;
-            
-            card.innerHTML = `
-                <div class="product-icon">${product.icon}</div>
-                <div class="product-name">${product.name}</div>
-                <div class="product-duration">${product.expiry} ${product.unit}</div>
-                <div class="product-price">Rp ${formatPrice(product.price)}</div>
-                <div class="buy-text">Beli Sekarang</div>
-            `;
-            card.onclick = () => {
-                selectedProduct = product;
-                sessionStorage.setItem('selectedProduct', JSON.stringify(selectedProduct));
-                updateOrderSummary();
-                document.getElementById('pageProducts').classList.remove('active');
-                document.getElementById('pagePayment').classList.add('active');
-                showToast(`${product.name} dipilih!`, '#10b981');
-            };
-            
-            container.appendChild(card);
-        });
+    function formatPrice(price) {
+        return new Intl.NumberFormat('id-ID').format(price);
     }
 
-    // ========== PAGE 2: UPDATE ORDER SUMMARY ==========
+    function showAlert(message) {
+        const alertPopup = document.getElementById('alertPopup');
+        const alertMessage = document.getElementById('alertMessage');
+        alertMessage.innerHTML = message;
+        alertPopup.classList.add('show');
+        setTimeout(() => {
+            alertPopup.classList.remove('show');
+        }, 2500);
+    }
+
+    // ========== RENDER BERDASARKAN KATEGORI ==========
+    function renderByCategory() {
+        const container = document.getElementById('productsContainer');
+        if (currentCategory === 'digital') {
+            container.innerHTML = `<div class="products-list" id="digitalList"></div>`;
+            const listDiv = document.getElementById('digitalList');
+            digitalProducts.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-item';
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.innerHTML = `
+                    <div class="product-header">
+                        <div class="product-icon-box ${product.iconClass}">
+                            <i class="${product.icon}"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <div class="product-type">${product.type}</div>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <div class="price-badge">
+                            <i class="fas fa-tag"></i> Rp ${formatPrice(product.price)}
+                        </div>
+                        <div class="duration-badge">
+                            <i class="fas fa-calendar-alt"></i> ${product.expiry} ${product.unit}
+                        </div>
+                        <div class="order-now">
+                            Pesan <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => {
+                    selectedProduct = { type: 'digital', data: product, totalPrice: product.price, quantity: 1, description: product.name };
+                    sessionStorage.setItem('selectedProduct', JSON.stringify(selectedProduct));
+                    updateOrderSummary();
+                    document.getElementById('pageProducts').classList.remove('active');
+                    document.getElementById('pagePayment').classList.add('active');
+                    showToast(`${product.name} dipilih!`, '#10b981');
+                };
+                listDiv.appendChild(card);
+            });
+        } else {
+            container.innerHTML = `<div class="products-list" id="socialList"></div>`;
+            const listDiv = document.getElementById('socialList');
+            socialServices.forEach((service, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-item';
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.innerHTML = `
+                    <div class="product-header">
+                        <div class="product-icon-box ${service.iconClass}">
+                            <i class="${service.icon}"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>${service.platform} ${service.type}</h3>
+                            <div class="product-type">Minimal ${service.min} ${service.unitName} • Rp ${formatPrice(service.pricePerUnit)} / ${service.unitName}</div>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <div class="price-badge">
+                            <i class="fas fa-tag"></i> Rp ${formatPrice(service.pricePerUnit)} / ${service.unitName}
+                        </div>
+                        <div class="duration-badge">
+                            <i class="fas fa-chart-line"></i> Instant
+                        </div>
+                        <div class="order-now">
+                            Pesan <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => openQuantityModal(service);
+                listDiv.appendChild(card);
+            });
+        }
+    }
+
+    // ========== QUANTITY MODAL (START FROM EMPTY) ==========
+    function openQuantityModal(service) {
+        pendingSocialService = service;
+        const modal = document.getElementById('quantityModal');
+        document.getElementById('modalServiceName').innerHTML = `${service.platform} ${service.type}`;
+        const qtyInput = document.getElementById('quantityInput');
+        qtyInput.value = '';
+        qtyInput.placeholder = `Minimal ${service.min} ${service.unitName}`;
+        updateDynamicPrice(service, 0);
+        
+        // Hapus event listener lama dengan mengganti oninput
+        qtyInput.oninput = function() {
+            let val = parseInt(this.value);
+            if (isNaN(val)) {
+                updateDynamicPrice(service, 0);
+            } else {
+                updateDynamicPrice(service, val);
+            }
+        };
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        // Fokus ke input
+        setTimeout(() => qtyInput.focus(), 100);
+    }
+
+    function updateDynamicPrice(service, qty) {
+        const total = service.pricePerUnit * (qty || 0);
+        document.getElementById('dynamicPrice').innerHTML = `Total: Rp ${formatPrice(total)}`;
+    }
+
+    function closeQuantityModal() {
+        document.getElementById('quantityModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+        pendingSocialService = null;
+    }
+
+    function confirmQuantityOrder() {
+        if (!pendingSocialService) return;
+        const qtyInput = document.getElementById('quantityInput');
+        let quantity = parseInt(qtyInput.value);
+        
+        // VALIDASI
+        if (isNaN(quantity) || quantity === 0 || qtyInput.value === '') {
+            showAlert(`Minimal ${pendingSocialService.min} ${pendingSocialService.unitName}`);
+            return;
+        }
+        
+        if (quantity < pendingSocialService.min) {
+            showAlert(`Minimal ${pendingSocialService.min} ${pendingSocialService.unitName}`);
+            return;
+        }
+        
+        const totalPrice = pendingSocialService.pricePerUnit * quantity;
+        
+        selectedProduct = {
+            type: 'social',
+            data: pendingSocialService,
+            quantity: quantity,
+            totalPrice: totalPrice,
+            description: `${pendingSocialService.platform} ${pendingSocialService.type} - ${quantity} ${pendingSocialService.unitName}`
+        };
+        sessionStorage.setItem('selectedProduct', JSON.stringify(selectedProduct));
+        updateOrderSummary();
+        document.getElementById('pageProducts').classList.remove('active');
+        document.getElementById('pagePayment').classList.add('active');
+        showToast(`${pendingSocialService.platform} ${pendingSocialService.type} (${quantity}) dipilih!`, '#10b981');
+        closeQuantityModal();
+    }
+
+    // ========== UPDATE ORDER SUMMARY ==========
     function updateOrderSummary() {
         const saved = sessionStorage.getItem('selectedProduct');
         if (saved) {
@@ -903,28 +1267,49 @@
         
         if (selectedProduct) {
             const container = document.getElementById('orderDetail');
-            container.innerHTML = `
-                <div class="order-detail">
-                    <span class="order-label">Produk</span>
-                    <span class="order-value">${selectedProduct.name}</span>
-                </div>
-                <div class="order-detail">
-                    <span class="order-label">Harga</span>
-                    <span class="order-value">Rp ${formatPrice(selectedProduct.price)}</span>
-                </div>
-                <div class="order-detail">
-                    <span class="order-label">Durasi Kadaluarsa</span>
-                    <span class="order-value">${selectedProduct.expiry} ${selectedProduct.unit}</span>
-                </div>
-                <div class="order-detail">
-                    <span class="order-label">Total Bayar</span>
-                    <span class="order-value">Rp ${formatPrice(selectedProduct.price)}</span>
-                </div>
-            `;
+            if (selectedProduct.type === 'digital') {
+                container.innerHTML = `
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-box"></i> Produk</span>
+                        <span class="order-value">${selectedProduct.data.name}</span>
+                    </div>
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-tag"></i> Harga</span>
+                        <span class="order-value">Rp ${formatPrice(selectedProduct.totalPrice)}</span>
+                    </div>
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-clock"></i> Durasi</span>
+                        <span class="order-value">${selectedProduct.data.expiry} ${selectedProduct.data.unit}</span>
+                    </div>
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-money-bill-wave"></i> Total Bayar</span>
+                        <span class="order-value">Rp ${formatPrice(selectedProduct.totalPrice)}</span>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-chart-line"></i> Layanan</span>
+                        <span class="order-value">${selectedProduct.description}</span>
+                    </div>
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-sort-amount-up"></i> Jumlah</span>
+                        <span class="order-value">${selectedProduct.quantity} ${selectedProduct.data.unitName}</span>
+                    </div>
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-tag"></i> Harga per unit</span>
+                        <span class="order-value">Rp ${formatPrice(selectedProduct.data.pricePerUnit)}</span>
+                    </div>
+                    <div class="order-detail">
+                        <span class="order-label"><i class="fas fa-money-bill-wave"></i> Total Bayar</span>
+                        <span class="order-value">Rp ${formatPrice(selectedProduct.totalPrice)}</span>
+                    </div>
+                `;
+            }
         }
     }
 
-    // ========== RENDER PAYMENT BY TAB ==========
+    // ========== PAYMENT METHODS ==========
     function renderPaymentByTab() {
         const container = document.getElementById('paymentContent');
         let data = [];
@@ -943,7 +1328,6 @@
         data.forEach((method, index) => {
             const item = document.createElement('div');
             item.className = 'payment-item';
-            item.style.animationDelay = `${index * 0.03}s`;
             item.innerHTML = `
                 <div class="payment-left">
                     <div class="payment-icon" style="background: ${method.color}15; color: ${method.color}">${method.icon}</div>
@@ -952,7 +1336,7 @@
                         <p>${method.qrisUrl ? 'Scan QR Code untuk bayar' : 'Klik untuk lihat nomor'}</p>
                     </div>
                 </div>
-                <div class="payment-arrow">→</div>
+                <div class="payment-arrow"><i class="fas fa-chevron-right"></i></div>
             `;
             
             if (method.qrisUrl) {
@@ -965,7 +1349,6 @@
         });
     }
 
-    // ========== RENDER SOCIAL MEDIA ==========
     function renderSocialMedia() {
         const container = document.getElementById('socialGrid');
         container.innerHTML = '';
@@ -975,15 +1358,17 @@
             div.className = 'social-item';
             div.innerHTML = `
                 <div class="social-left">
-                    <div class="social-icon" style="background: ${item.color}15; color: ${item.color}">${item.icon}</div>
+                    <div class="social-icon" style="background: ${item.color}15; color: ${item.color}">
+                        <i class="${item.icon}"></i>
+                    </div>
                     <div class="social-info">
                         <h4>
                             ${item.name}
-                            <span class="verified-badge">✓</span>
+                            <span class="verified-badge"><i class="fas fa-check"></i></span>
                         </h4>
                     </div>
                 </div>
-                <div class="payment-arrow">→</div>
+                <div class="payment-arrow"><i class="fas fa-external-link-alt"></i></div>
             `;
             div.onclick = () => {
                 window.open(item.url, '_blank');
@@ -997,7 +1382,7 @@
     function openNumberModal(name, number) {
         selectedPayment = name;
         currentNumber = number;
-        document.getElementById('modalTitle').innerText = name;
+        document.getElementById('modalTitle').innerHTML = `<i class="fas fa-credit-card"></i> ${name}`;
         document.getElementById('numberDisplay').innerText = number;
         document.getElementById('numberModal').classList.add('show');
         document.body.style.overflow = 'hidden';
@@ -1043,7 +1428,7 @@
         document.body.style.overflow = 'auto';
     }
 
-    // ========== WHATSAPP CHECKOUT (OTOMATIS METODE PEMBAYARAN) ==========
+    // ========== WHATSAPP CHECKOUT ==========
     function sendToWhatsApp() {
         if (!selectedPayment) {
             showToast('Pilih metode pembayaran terlebih dahulu!', '#ef4444');
@@ -1054,43 +1439,47 @@
             const saved = sessionStorage.getItem('selectedProduct');
             if (saved) {
                 selectedProduct = JSON.parse(saved);
+            } else {
+                showToast('Pilih produk terlebih dahulu!', '#ef4444');
+                return;
             }
         }
         
-        const message = `*🛍️ ORDER DIGITAL PRODUCT*
+        let detailProduk = '';
+        if (selectedProduct.type === 'digital') {
+            detailProduk = `${selectedProduct.data.name} - Rp ${formatPrice(selectedProduct.totalPrice)}`;
+        } else {
+            detailProduk = `${selectedProduct.description} - ${selectedProduct.quantity} ${selectedProduct.data.unitName} - Rp ${formatPrice(selectedProduct.totalPrice)}`;
+        }
+        
+        const message = `*ORDER DIGITAL PRODUCT*
         
 ╔════════════════════════╗
 ║   DETAIL PEMBELIAN     ║
 ╚════════════════════════╝
 
-📦 *Produk:* ${selectedProduct.name}
-💰 *Harga:* Rp ${formatPrice(selectedProduct.price)}
-⏱️ *Durasi:* ${selectedProduct.expiry} ${selectedProduct.unit}
-💳 *Pembayaran Via:* ${selectedPayment}
+Produk: ${detailProduk}
+Total Harga: Rp ${formatPrice(selectedProduct.totalPrice)}
+Pembayaran Via: ${selectedPayment}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
-⚠️ *NOTE!!* 
+NOTE!! 
 Wajib Kirim Bukti Transfer
 Jika Tidak Admin Anggap Sedekah.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
-Terima kasih sudah berbelanja di Putz | Digital Store 🙏`;
+Terima kasih sudah berbelanja di Putz | Digital Store`;
         
         const encodedMessage = encodeURIComponent(message);
-        const phoneNumber = "6285199608082"; // Ganti dengan nomor admin
+        const phoneNumber = "6285199608082";
         const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
         
         window.open(whatsappUrl, '_blank');
         showToast('Membuka WhatsApp...', '#25D366');
     }
 
-    function formatPrice(price) {
-        return new Intl.NumberFormat('id-ID').format(price);
-    }
-
-    // ========== TAB SWITCH ==========
     function switchTab(tabId) {
         currentTab = tabId;
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1103,26 +1492,24 @@ Terima kasih sudah berbelanja di Putz | Digital Store 🙏`;
         renderPaymentByTab();
     }
 
-    // ========== NAVIGATION ==========
     function goBackToProducts() {
         document.getElementById('pagePayment').classList.remove('active');
         document.getElementById('pageProducts').classList.add('active');
         selectedPayment = null;
     }
 
-    // ========== THEME TOGGLE - TANPA DELAY ==========
     function toggleTheme() {
         const btn = document.getElementById('themeToggle');
         const body = document.body;
         
         if (isDark) {
             body.classList.add('light');
-            btn.innerHTML = '☀️';
+            btn.innerHTML = '<i class="fas fa-sun"></i>';
             isDark = false;
             showToast('Mode Terang', '#007aff');
         } else {
             body.classList.remove('light');
-            btn.innerHTML = '🌙';
+            btn.innerHTML = '<i class="fas fa-moon"></i>';
             isDark = true;
             showToast('Mode Gelap', '#0a84ff');
         }
@@ -1130,19 +1517,10 @@ Terima kasih sudah berbelanja di Putz | Digital Store 🙏`;
 
     function showToast(message, color) {
         const toast = document.getElementById('toast');
-        toast.textContent = message;
+        toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
         toast.style.borderTop = `2px solid ${color}`;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    // ========== CHECK SAVED PRODUCT ==========
-    function checkSavedProduct() {
-        const saved = sessionStorage.getItem('selectedProduct');
-        if (saved) {
-            selectedProduct = JSON.parse(saved);
-            updateOrderSummary();
-        }
     }
 
     // ========== EVENT LISTENERS ==========
@@ -1152,15 +1530,29 @@ Terima kasih sudah berbelanja di Putz | Digital Store 🙏`;
     document.getElementById('copyBtn').addEventListener('click', copyNumber);
     document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
     document.getElementById('qrisCloseBtn').addEventListener('click', closeQrisModal);
+    document.getElementById('cancelQuantity').addEventListener('click', closeQuantityModal);
+    document.getElementById('confirmQuantity').addEventListener('click', confirmQuantityOrder);
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Close modals
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCategory = btn.dataset.cat;
+            const subtitle = btn.dataset.cat === 'digital' ? 'Pilih produk digital di bawah ini' : 'Pilih Layanan Suntik Followers, Likes, & Views';
+            document.querySelector('.header-title p').innerText = subtitle;
+            renderByCategory();
+        });
+    });
+
+    // Close modals on outside click
     document.addEventListener('click', (e) => {
         const modal = document.getElementById('numberModal');
         const qrisModal = document.getElementById('qrisModal');
+        const quantityModal = document.getElementById('quantityModal');
         
         if (modal.classList.contains('show')) {
             if (!modal.contains(e.target) && !e.target.closest('.payment-item')) {
@@ -1173,22 +1565,33 @@ Terima kasih sudah berbelanja di Putz | Digital Store 🙏`;
                 closeQrisModal();
             }
         }
+        
+        if (quantityModal.style.display === 'flex') {
+            if (e.target === quantityModal && !e.target.closest('.quantity-card')) {
+                closeQuantityModal();
+            }
+        }
     });
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeModal();
             closeQrisModal();
+            closeQuantityModal();
         }
     });
 
     // ========== INIT ==========
-    renderProducts();
+    renderByCategory();
     renderSocialMedia();
     switchTab('ewallet');
-    checkSavedProduct();
     
-    // Set main content visible after loading
+    const saved = sessionStorage.getItem('selectedProduct');
+    if (saved) {
+        selectedProduct = JSON.parse(saved);
+        updateOrderSummary();
+    }
+    
     setTimeout(() => {
         document.querySelector('.page.active').style.opacity = '1';
     }, 100);
